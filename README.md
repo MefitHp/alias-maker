@@ -1,80 +1,91 @@
-# Alias Maker Plugin
+# Alias Maker
 
-The Alias Maker plugin is a zsh plugin that allows you to easily create and manage custom zsh aliases from the
-command line.
+A simple zsh plugin for creating and managing custom shell aliases from the command line.
 
 ## Installation
 
-1.  Clone the Alias Maker repository:
+### Manual Installation
 
-```
-git clone https://github.com/MefitHp/alias-maker.git ~/.oh-my-zsh/custom/plugins/alias-maker
-```
-
-2.  Then, add `alias-maker` to your Zsh plugins list in your `.zshrc` file:
-
-If using you're using VSCode you can open the file with the following command:
+1. Clone the repository to any directory:
 
 ```zsh
-code ~/.zshrc
+git clone https://github.com/MefitHp/alias-maker.git ~/zsh-plugins/alias-maker
 ```
 
-Then just update the plugins
+2. Source the plugin in your `~/.zshrc`:
 
 ```zsh
-plugins=(plugin1 plugin2 alias-maker)
+# Load alias-maker plugin
+if [[ -f ~/zsh-plugins/alias-maker/alias-maker.plugin.zsh ]]; then
+    source ~/zsh-plugins/alias-maker/alias-maker.plugin.zsh
+fi
 ```
 
-3.  Restart your zsh shell or update the shell.
+3. Reload your shell:
 
 ```zsh
 source ~/.zshrc
 ```
 
+### Oh-My-Zsh Installation (Optional)
+
+If you use Oh-My-Zsh, you can install it as a custom plugin:
+
+```zsh
+git clone https://github.com/MefitHp/alias-maker.git ~/.oh-my-zsh/custom/plugins/alias-maker
+```
+
+Then add `alias-maker` to your plugins list in `~/.zshrc`:
+
+```zsh
+plugins=(git alias-maker)
+```
+
 ## Usage
 
-The Alias Maker plugin provides the following subcommands:
+The plugin provides three commands for managing aliases:
 
-```
-amc <alias_name> <alias_command>  # Create a new custom zsh alias
-amd <alias_name>                  # Delete an existing custom zsh alias
-am --list, -l                     # List all custom zsh aliases defined in your .zshrc file
-am --help, -h                     # Show help message
-```
-
-### Create a new custom zsh alias
-
-To create a new custom zsh alias, use the `amc` (Just an `alias-maker-create` shortcut) subcommand followed by
-the name and command for the new alias:
-
-```
-amc myalias 'ls -la'
+```zsh
+mkalias <alias_name> '<alias_command>'   # Create a new alias
+rmalias <alias_name>                     # Delete an alias  
+lsalias                                  # List all aliases
 ```
 
-This will create a new zsh alias named `myalias` that executes the command `ls -la`.
-
-### Delete an existing custom zsh alias
-
-To delete an existing custom zsh alias, use the `amd` subcommand followed by the name of the alias:
-
-```
-amd myalias
+Additional options for `mkalias`:
+```zsh
+mkalias -l | --list                      # List aliases (same as lsalias)
+mkalias -h | --help                      # Show help
 ```
 
-This will delete the `myalias` alias if it exists.
+### Examples
 
-### List all custom zsh aliases
-
-To list all custom zsh aliases defined in your `.zshrc` file, use the `am --list` subcommand:
-
+**Create aliases:**
+```zsh
+mkalias ll 'ls -la'
+mkalias gcm 'git commit -m'
+mkalias serve 'python -m http.server 8000'
 ```
-am --list
+
+**List your aliases:**
+```zsh
+lsalias
 ```
 
-Example output:
+**Remove an alias:**
+```zsh
+rmalias ll
+```
 
-```
-🔧 Custom aliases found in /Users/YOUR_USER/.zshrc:
-    - zshconfig → "mate ~/.zshrc"
-    - ohmyzsh →"mate ~/.oh-my-zsh"
-```
+## Features
+
+- **Safe quoting**: Commands are automatically escaped to prevent issues with special characters like `$`
+- **Newline handling**: Ensures proper formatting when appending to your `.zshrc`
+- **Immediate availability**: Aliases are sourced automatically after creation
+- **Clean removal**: Deletes alias from both `.zshrc` and current shell session
+
+## Requirements
+
+- Zsh shell
+- Write access to `~/.zshrc`
+
+No framework dependencies required.
